@@ -1,0 +1,6 @@
+@BeSimpleCompany_HostAddress = http://localhost:5084
+
+GET {{BeSimpleCompany_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
