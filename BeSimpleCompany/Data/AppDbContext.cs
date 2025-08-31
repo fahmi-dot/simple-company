@@ -7,8 +7,9 @@ namespace BeSimpleCompany.Data
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) {}
 
-        public DbSet<Employee> Employees { get; set; }
         public DbSet<Branch> Branches { get; set; }
+        public DbSet<Doc> Docs { get; set; }
+        public DbSet<Employee> Employees { get; set; }
         public DbSet<Position> Positions { get; set; }
     }
 }

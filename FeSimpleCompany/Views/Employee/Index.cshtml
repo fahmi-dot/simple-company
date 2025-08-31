@@ -1,13 +1,13 @@
 @model IEnumerable<FeSimpleCompany.Dtos.EmployeeResponse>
 
 @{
-    ViewData["Title"] = "Daftar Pegawai";
+    ViewData["Title"] = "Pegawai";
 }
 
 <div class="card shadow-sm">
-    <div class="card-header">
-        <div class="d-flex justify-content-between align-items-center">
-            <h4 class="mb-0">@ViewData["Title"]</h4>
+    <div class="card-header bg-light">
+        <div class="d-flex justify-content-between align-items-center p-2">
+            <h4 class="mb-0 fw-bold">Daftar @ViewData["Title"]</h4>
             <a asp-action="Create" class="btn btn-primary">
                 <i class="bi bi-plus-circle-fill me-2"></i>Tambah Pegawai
             </a>
@@ -19,30 +19,36 @@
             <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle">
                     <thead class="table-light">
-                        <tr>
+                        <tr class="text-center">
+                            <th>ID</th>
                             <th>Nama</th>
                             <th>NIK</th>
                             <th>Cabang</th>
                             <th>Jabatan</th>
                             <th>Mulai Kontrak</th>
                             <th>Habis Kontrak</th>
-                            <th class="text-center">Aksi</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach (var item in Model)
                         {
                             <tr>
+                                <td class="text-center">@item.EmployeeId</td>
                                 <td>@item.EmployeeName</td>
                                 <td>@item.NIK</td>
                                 <td>@item.BranchName</td>
                                 <td>@item.PositionName</td>
-                                <td>@item.ContractStartDate.ToShortDateString()</td>
-                                <td>@item.ContractEndDate.ToShortDateString()</td>
+                                <td>@item.ContractStartDate.ToString("dd MMM yyyy")</td>
+                                <td>@item.ContractEndDate.ToString("dd MMM yyyy")</td>
                                 <td class="text-center">
                                     <div class="btn-group" role="group">
-                                        <a asp-action="Edit" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-outline-primary" title="Edit"><i class="bi bi-pencil-fill"></i></a>
-                                        <a asp-action="Delete" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-outline-secondary" title="Delete"><i class="bi bi-trash-fill"></i></a>
+                                        <a asp-action="Edit" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-outline-primary" title="Edit">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.EmployeeId" class="btn btn-sm btn-outline-danger" title="Delete">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
                                     </div>
                                 </td>
                             </tr>
@@ -53,11 +59,8 @@
         }
         else
         {
-            <div class="text-center">
-                <p class="text-muted">Belum ada data pegawai yang tersedia.</p>
-                <a asp-action="Create" class="btn btn-primary">
-                    <i class="bi bi-plus-circle-fill me-2"></i>Tambah Pegawai Baru
-                </a>
+            <div class="alert alert-info text-center p-5">
+                <p class="mb-3">Belum ada data pegawai yang tersedia.</p>
             </div>
         }
     </div>

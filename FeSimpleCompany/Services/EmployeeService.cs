@@ -7,34 +7,34 @@ namespace FeSimpleCompany.Services
     {
         private readonly HttpClient _client;
 
-        public EmployeeService(HttpClient client)
+        public EmployeeService(IHttpClientFactory clientFactory)
         {
-            _client = client;
+            _client = clientFactory.CreateClient("api");
         }
 
-        public async Task Create(EmployeeRequest request)
+        public async Task CreateEmployee(EmployeeRequest request)
         {
             var response = await _client.PostAsJsonAsync("employee", request);
             response.EnsureSuccessStatusCode();
         }
 
-        public async Task<List<EmployeeResponse>> GetAll()
+        public async Task<List<EmployeeResponse>> GetAllEmployees()
         {
             return await _client.GetFromJsonAsync<List<EmployeeResponse>>("employee");
         }
 
-        public async Task<EmployeeResponse?> GetById(int id)
+        public async Task<EmployeeResponse?> GetEmployeeById(int id)
         {
             return await _client.GetFromJsonAsync<EmployeeResponse>($"employee/{id}");
         }
 
-        public async Task Update(int id, EmployeeRequest request)
+        public async Task UpdateEmployee(int id, EmployeeRequest request)
         {
             var response = await _client.PutAsJsonAsync($"employee/{id}", request);
             response.EnsureSuccessStatusCode();
         }
 
-        public async Task Delete(int id)
+        public async Task DeleteEmployee(int id)
         {
             var response = await _client.DeleteAsync($"employee/{id}");
             response.EnsureSuccessStatusCode();

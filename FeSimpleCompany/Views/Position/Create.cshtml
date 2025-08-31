@@ -1,0 +1,30 @@
+@model FeSimpleCompany.Dtos.PositionRequest
+
+@{
+    ViewData["Title"] = "Jabatan";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-light">
+        <h4 class="mb-0 fw-bold">Tambah @ViewData["Title"]</h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-3">
+
+            <div class="col-md-6">
+                <label asp-for="PositionName" class="form-label">Nama Jabatan</label>
+                <input asp-for="PositionName" class="form-control" />
+                <span asp-validation-for="PositionName" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary me-2">
+                    <i class="bi bi-check-circle-fill me-1"></i> Simpan
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle-fill me-1"></i> Batal
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

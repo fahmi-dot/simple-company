@@ -15,7 +15,7 @@ namespace FeSimpleCompany.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var employees = await _employeeService.GetAll();
+            var employees = await _employeeService.GetAllEmployees();
             return View(employees);
         }
 
@@ -30,7 +30,7 @@ namespace FeSimpleCompany.Controllers
         {
             if (ModelState.IsValid)
             {
-                await _employeeService.Create(request);
+                await _employeeService.CreateEmployee(request);
                 return RedirectToAction(nameof(Index));
             }
             return View(request);
@@ -38,7 +38,7 @@ namespace FeSimpleCompany.Controllers
 
         public async Task<IActionResult> Edit(int id)
         {
-            var employee = await _employeeService.GetById(id);
+            var employee = await _employeeService.GetEmployeeById(id);
             if (employee == null) return NotFound();
 
             var request = new EmployeeRequest
@@ -58,7 +58,7 @@ namespace FeSimpleCompany.Controllers
         {
             if (ModelState.IsValid)
             {
-                await _employeeService.Update(id, request);
+                await _employeeService.UpdateEmployee(id, request);
                 return RedirectToAction(nameof(Index));
             }
             return View(request);
@@ -66,7 +66,7 @@ namespace FeSimpleCompany.Controllers
 
         public async Task<IActionResult> Delete(int id)
         {
-            var employee = await _employeeService.GetById(id);
+            var employee = await _employeeService.GetEmployeeById(id);
             if (employee == null) return NotFound();
             return View(employee);
         }
@@ -75,7 +75,7 @@ namespace FeSimpleCompany.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            await _employeeService.Delete(id);
+            await _employeeService.DeleteEmployee(id);
             return RedirectToAction(nameof(Index));
         }
     }

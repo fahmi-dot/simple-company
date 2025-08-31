@@ -1,7 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
 using BeSimpleCompany.Data;
 using BeSimpleCompany.Dtos;
 using BeSimpleCompany.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace BeSimpleCompany.Controllers
@@ -18,16 +18,16 @@ namespace BeSimpleCompany.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<EmployeeResponse>> Create(EmployeeRequest request)
+        public async Task<ActionResult<EmployeeResponse>> CreateEmployee(EmployeeRequest request)
         {
             var employee = new Employee
             {
                 EmployeeName = request.EmployeeName,
                 NIK = request.NIK,
-                ContractStartDate = request.ContractStartDate,
-                ContractEndDate = request.ContractEndDate,
                 BranchId = request.BranchId,
-                PositionId = request.PositionId
+                PositionId = request.PositionId,
+                ContractStartDate = request.ContractStartDate,
+                ContractEndDate = request.ContractEndDate
             };
 
             _context.Employees.Add(employee);
@@ -49,11 +49,11 @@ namespace BeSimpleCompany.Controllers
                 })
                 .FirstAsync();
 
-            return CreatedAtAction(nameof(GetById), new { id = employee.EmployeeId }, response);
+            return CreatedAtAction(nameof(GetEmployeeById), new { id = employee.EmployeeId }, response);
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<EmployeeResponse>>> GetAll()
+        public async Task<ActionResult<IEnumerable<EmployeeResponse>>> GetAllEmployees()
         {
             var employees = await _context.Employees
                 .Include(e => e.Branch)
@@ -74,7 +74,7 @@ namespace BeSimpleCompany.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<EmployeeResponse>> GetById(int id)
+        public async Task<ActionResult<EmployeeResponse>> GetEmployeeById(int id)
         {
             var employee = await _context.Employees
                 .Include(e => e.Branch)
@@ -99,7 +99,7 @@ namespace BeSimpleCompany.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, EmployeeRequest request)
+        public async Task<IActionResult> UpdateEmployee(int id, EmployeeRequest request)
         {
             var employee = await _context.Employees.FindAsync(id);
             if (employee == null)
@@ -118,7 +118,7 @@ namespace BeSimpleCompany.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> DeleteEmployee(int id)
         {
             var employee = await _context.Employees.FindAsync(id);
             if (employee == null)

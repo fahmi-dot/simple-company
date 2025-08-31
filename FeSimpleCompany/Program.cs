@@ -2,11 +2,15 @@ using FeSimpleCompany.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddHttpClient<EmployeeService>(client =>
+builder.Services.AddHttpClient("api", client =>
 {
-    client.BaseAddress = new Uri("http://localhost:5084/api/");
+    client.BaseAddress = new Uri("http://localhost:5084/api/"); 
 });
 
+builder.Services.AddScoped<BranchService>();
+builder.Services.AddScoped<DocService>();
+builder.Services.AddScoped<EmployeeService>();
+builder.Services.AddScoped<PositionService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
